@@ -196,6 +196,13 @@ PRODUCT_COPY_FILES += \
 
 $(call soong_config_set_bool,qtidisplay,wcg_vendor_render_intents,true)
 
+# Doze
+ifneq ($(TARGET_IS_TABLET),true)
+PRODUCT_PACKAGES += \
+    OPlusFrameworksResPhoneCommon \
+    OPlusSettingsResPhoneCommon
+endif
+
 # DRM
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey \
